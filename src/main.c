@@ -30,6 +30,7 @@
 #include "qol_encounters.h"
 #include "qol_widescreen.h"
 #include "qol_bezel.h"
+#include "qol_idle_poll.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
 
 #ifndef __ANDROID__
@@ -52,6 +53,7 @@ static void AfterConfig(void)
     QolAfterConfig();
     QolWidescreenAfterConfig();
     QolBezelAfterConfig();
+    QolIdlePollAfterConfig();
 }
 
 static void BeforeFrame(void)
