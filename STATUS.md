@@ -1838,3 +1838,31 @@ README truth pass (framework section, root counts, QoL sections, fixes note),
 `framework_pins.txt` refreshed and verified with `record_pins.sh --check`,
 local-state entries added to `.gitignore`, machine paths scrubbed from tracked
 text (0 hits left), script blobs pass `bash -n`.
+
+
+## Step 40 — setup-pack first-run test found and fixed the 4-root skeleton (2026-12-25)
+
+Ran the linux-x64 setup pack from CI the way a player would: unpack, supply the
+ROM to the wizard's own command line (`snesrecomp_cli.py generate ... --cfg-roots`).
+Without a project recipe that path generated **4 roots / 199 files / 880 KB** —
+the wizard skipped the manual `tools/gen_roots.py` step, so a first-run build
+would have been a blank-screen skeleton.
+
+Fix (title-side, framework untouched):
+- `recomp/generate.toml`: schema 1 recipe with a `[[prepare]]` hook running
+  `tools/gen_roots.py --done C0,C1,C2,C3,EE --bank none` — the SDK's recipe
+  mechanism runs it after ROM verification and before analysis for both
+  `tools/regen.sh` and the setup launcher's Generate & Rebuild. `apply_labels.py`
+  is deliberately NOT a hook: `recomp/labels-*.toml` is not redistributed and
+  the script exits 1 when absent.
+- `recomp/symbols-seed.toml` (the 3 seed vectors) and `gen_roots.py` reads it
+  instead of `git show HEAD:...`, so generation works in a pack with no `.git`.
+
+Verified on the fixed pack path: prepare hook ran (C0 267 / C1 592 / C2 425 /
+C3 1036 / EE 37 -> 2,360 funcs) -> `26300 roots -> 31252 exact variants`,
+`12897 AOT / 18355 LLE`, 376 files, 1.1 GB; pack toolchain configure+build 1m7s
+-> 127,997,016 B exe; cold boot 1,200 frames at 59.785 fps, 0 `[brk]`, frames
+300/600/1200 byte-identical to the reference and 0 WRAM bytes differing.
+CI dry run on 28e4158: linux-x64 + windows-x64 both green, artifacts refreshed
+(817.4 MB / 216.5 MB). Repo public visibility still 404 (GitHub support ticket
+pending); release not yet published.
