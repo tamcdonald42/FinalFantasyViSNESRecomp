@@ -1819,3 +1819,22 @@ messages 59361–59494) into `docs/OVERWORLD_MODE7_GLITCH.md`:
   `/opt/data/workspace/ff6/saves/worldmap_laptop_20261221.srm` (the laptop save —
   World of Balance, Terra by the water, md5 416f6f58) and `worldmap_20261124.srm`
   (md5 430ff690).
+
+
+## Step 39 — release gate passed, v0.1.0 pre-release cut (2026-12-25)
+
+Fresh anonymous clone (credential helper disabled) of `main` from GitHub with
+`--recurse-submodules`: every submodule resolved (`snesrecomp` 7558f0ff,
+`recomp-ui` c099b88a, all nested shared-cores and libs), `gen_roots.py` composed
+267/592/425/1036/37 roots, `regen.sh` (native analyzer built from source in 246 s)
+reported `26300 roots -> 31252 exact variants` and `12897 AOT-eligible, 18355
+LLE-only`, the Docker build linked 136,244,888 B, and the cold-boot smoke ran
+1,200 frames at 59.75 fps with frames 300/600/1200 byte-identical to the
+reference build and 0 WRAM bytes differing.
+
+Then v0.1.0 was tagged on main and published as a GitHub pre-release
+(`tamcdonald42/FinalFantasyViSNESRecomp`), source only. Also before the tag:
+README truth pass (framework section, root counts, QoL sections, fixes note),
+`framework_pins.txt` refreshed and verified with `record_pins.sh --check`,
+local-state entries added to `.gitignore`, machine paths scrubbed from tracked
+text (0 hits left), script blobs pass `bash -n`.
