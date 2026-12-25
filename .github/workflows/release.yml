@@ -205,6 +205,33 @@ jobs:
           path: .cache/toolchain-pack
           key: cmake-clang-v1-${{ matrix.artifact }}-${{ inputs.toolchain_tag || 'latest' }}
 
+      - name: Provide unzip for Git Bash (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Git Bash ships GNU tar (which cannot read .zip) and no unzip, so
+          # fetch_toolchain.sh would fall through to tar and fail. Windows' own
+          # bsdtar (System32\tar.exe) reads zip archives: expose it as
+          # `unzip -q FILE -d DIR` on PATH for the next step.
+          mkdir -p "$RUNNER_TEMP/bin"
+          cat > "$RUNNER_TEMP/bin/unzip" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          args=()
+          while [[ $# -gt 0 ]]; do
+            case "$1" in
+              -q|-o) shift ;;
+              -d) args+=(-C "${2:?}"); shift 2 ;;
+              *) args+=("$1"); shift ;;
+            esac
+          done
+          tar_exe="/c/Windows/System32/tar.exe"
+          exec "$tar_exe" -xf "${args[@]}"
+          SH
+          chmod +x "$RUNNER_TEMP/bin/unzip"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
       - name: Fetch toolchain pack
         run: |
           set -euo pipefail
