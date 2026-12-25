@@ -1797,3 +1797,25 @@ and no black gap. The 256-column picture area stays byte-identical in all four.
 - Tom verified on a live Moonlight stream of the Linux build (Sunshine app
   "FF6 Recomp (Linux)" on the pop-os host, copy at `/home/tom/ff6-linux/`):
   menu bugs fixed, no flicker, item-screen cursor correct.
+
+
+## Step 38 — recovered: pre-crash overworld Mode 7 glitch notes (2026-12-25)
+
+The overworld glitch Tom saw on 2026-12-21 (flashing warped textures while walking on
+the world map, the top ~40% turning into vertical colour stripes, normal when standing
+still) was investigated in the pre-wipe session and lost in the 2026-12-22 crash.
+Recovered from old-hermes-data-20261222/state.db (session 20261123_125925_3e96af,
+messages 59361–59494) into `docs/OVERWORLD_MODE7_GLITCH.md`:
+
+- ruled out: exact beam timing (`SNESRECOMP_BEAM_EXACT=1` — still glitches, 43 fps so
+  engaged) and the HD Mode 7 upscaler (`Mode7Enabled=0` — still glitches, slightly
+  different shape) → the fault is below both renderers.
+- headless trap: with `Encounters=on` the scripted walk was a Sand Ray battle from
+  ~frame 2705; with `Encounters=off` the map loads ~frame 2244 but the present-hook
+  probes (non-enhanced path) go silent there because the map draws through HD Mode 7.
+- working hypothesis: a band of scanlines drawn with a stale / partly updated Mode 7
+  matrix during scroll. Upstream's line-journal fix (#478) landed after — retest first.
+- test saves recovered (both load on the current Linux build, bgmode 7 at frame 4017):
+  `/opt/data/workspace/ff6/saves/worldmap_laptop_20261221.srm` (the laptop save —
+  World of Balance, Terra by the water, md5 416f6f58) and `worldmap_20261124.srm`
+  (md5 430ff690).
