@@ -626,7 +626,7 @@ defect planted in any of them would stay invisible.
 | `tools/oracle/capture.sh 0\|1 TAG` | tier-2 coverage capture; `tools/oracle/poll.sh` reads build progress |
 
 Paths that worked: work dir `<scratch>/c1`, input script `<scratch>/oracle/script.txt`
-(`wait 500` / `press start 4` / `wait 900` / `quit`), ROM `D:/roms/snes/ff3u11.sfc` (same sha256 as the
+(`wait 500` / `press start 4` / `wait 900` / `quit`), ROM `<rom-path>` (same sha256 as the
 pinned dump). They are Windows scripts driven through `C:/Program Files/Git/bin/bash.exe`.
 
 Three things that cost time here:
@@ -1527,7 +1527,7 @@ today `Widescreen = on` means: authentic picture, centred, in a 384-wide frame,
 menus pillarboxed on the measured `$1503` trigger. That is the renderer half of
 the feature finished and the game-data half still owed.
 
-**Play copy updated.** `C:\FF6Recomp\FinalFantasyViSNESRecomp.exe` (47,000,064 B,
+**Play copy updated.** `<play-dir>\FinalFantasyViSNESRecomp.exe` (47,000,064 B,
 15:24) with `qol.ini` carrying `Widescreen = off`, `WidescreenKey = F10`,
 `Encounters = on`, `EncountersKey = Grave`. The previous exe is kept beside it as
 `.bak-encounters`; `saves\save.srm` untouched.
@@ -1682,7 +1682,7 @@ are black" is only true when the scene's backdrop is black. On the title screen
 the backdrop is (24,24,33), so a margin test that assumes pure black reports a
 false positive.
 
-Shipped: exe deployed to `C:\FF6Recomp` (previous kept as `.bak-bezel`), `Bezel = slate`
+Shipped: exe deployed to `<play-dir>` (previous kept as `.bak-bezel`), `Bezel = slate`
 added to the play copy's `qol.ini`. Panels are inert while `Widescreen = off`,
 which is still the shipped default.
 
@@ -1795,7 +1795,7 @@ and no black gap. The 256-column picture area stays byte-identical in all four.
   60 consecutive frames pixel-identical (was 97 of 1080 rows changing in 5-row
   bands); Items screen static apart from a 7×6 px UI blink at the right edge.
 - Tom verified on a live Moonlight stream of the Linux build (Sunshine app
-  "FF6 Recomp (Linux)" on the pop-os host, copy at `/home/tom/ff6-linux/`):
+  "FF6 Recomp (Linux)" on the pop-os host, copy at the host play copy):
   menu bugs fixed, no flicker, item-screen cursor correct.
 
 

@@ -1,6 +1,6 @@
 set -u
 TAG=${1:-c2full}
-cd /h/FinalFantasyViSNESRecomp || exit 9
+cd "$(dirname "$0")/../.." || exit 9
 NP=$(ps -W 2>/dev/null | grep -icE '/(cl|link|MSBuild|cmake)\.exe' || true)
 echo "buildprocs: $NP"
 if [ -f build-c1/Release/FinalFantasyViSNESRecomp.exe ]; then

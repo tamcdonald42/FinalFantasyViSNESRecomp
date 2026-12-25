@@ -204,4 +204,4 @@ a 384-wide frame with menus pillarboxed on the `$1503` trigger.
 
 Reproduce with `tools/oracle/ws_verify.sh off` then `ws_verify.sh on` on the host,
 which writes the setting into the build's `qol.ini`, runs the route and dumps
-presented frames to `C:\Temp\ws\{off,on}\frames`.
+presented frames to `<scratch>/ws\{off,on}\frames`.

@@ -50,10 +50,10 @@ LOG=${SNESRECOMP_BATTLE_LOG:-C:/Temp/battle_route.log}
 if [ "$MODE" = "--coverage" ]; then
   SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SNESRECOMP_DUMP_DIR="$OUT" \
   SNESRECOMP_TIER2_CAPTURE=1 SNESRECOMP_COVERAGE_DIR="$OUT/cov" \
-    "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:-D:/roms/snes/ff3u11.sfc}" --script "$ROUTE" > "$LOG" 2>&1
+    "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}" --script "$ROUTE" > "$LOG" 2>&1
 else
   SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SNESRECOMP_DUMP_DIR="$OUT" \
-    "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:-D:/roms/snes/ff3u11.sfc}" --script "$ROUTE" > "$LOG" 2>&1
+    "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}" --script "$ROUTE" > "$LOG" 2>&1
 fi
 rc=$?
 echo "route rc=$rc $(grep -o 'after [0-9]* frames' "$LOG" | tail -1)"

@@ -106,7 +106,7 @@ Walk script: hold left 400, down 400, right 400, up 400, left 400, down 400.
   HD-Mode-7 image, so it does not witness the HD path itself; the previous no-HD test
   showed the glitch even there, and that path is clean above.)
 - Practical confirmation still worth doing on a live streamed window (HD on):
-  world save installed in `/home/tom/ff6-linux/saves/save.srm` for the Moonlight app.
+  world save installed in `the play-dir copy`s saves/save.srm` for the Moonlight app.
 
 - **Confirmed 2026-12-25**: Tom watched the live GL run (HD Mode 7 on) — no more
   texture glitching. Issue treated as fixed on current main (953078cc).

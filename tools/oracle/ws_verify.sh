@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Widescreen verification: same route twice, once with the mod off and once on.
-#   bash /c/Temp/ws_verify.sh off|on
+#   bash /tmp/ws_verify.sh off|on
 # Writes the setting to the verification build's qol.ini, then loads a save,
 # dumps the field, opens the menu, dumps, closes, dumps.
 set -u
 MODE=${1:-off}
-REPO=/h/FinalFantasyViSNESRecomp
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 EXE=$REPO/build-c1/Release/FinalFantasyViSNESRecomp.exe
 DIR=$(dirname "$EXE")
-ROM='D:/roms/snes/ff3u11.sfc'
-SRM=/c/Temp/c1/ff6_narshe.srm
-WORK=/c/Temp/ws
+ROM="${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}"
+SRM=/tmp/c1/ff6_narshe.srm
+WORK=/tmp/ws
 
 [ -x "$EXE" ] || { echo "missing exe"; exit 3; }
 mkdir -p "$WORK"

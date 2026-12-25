@@ -22,7 +22,8 @@ Verified so far:
 | Opening mission (Narshe, magitek armour) | Plays |
 | Battles (Kefka's Tower route, 8,481 frames) | Runs clean, `abandons=0` |
 | Field/menu routes from battery saves (opera house, Albrook) | Runs clean, dumps identical to the C0 control |
-| World map / Mode 7 airship | Renders in Mode 7 |
+| World map / Mode 7 (walking, flying) | Renders; overworld scroll glitch fixed on current framework |
+| Menu paths from a battery save (Item list, Equip, cursor) | Plays — the item-menu dead-end (#441) is fixed upstream |
 | Save battery (`.srm`) | Loads and writes plain SRAM; emulator saves load |
 
 Correctness is measured against **bsnes accuracy**, not against "it looks
@@ -37,6 +38,10 @@ event VM's state is identical where it previously deadlocked.
 - No full story playthrough yet.
 - At fade boundaries the picture can lag the reference by a frame (rendering
   phase, not game state).
+
+Fixed on the current framework and re-verified (details in `STATUS.md` Steps 37–38
+and `docs/`: the item-menu dead-end from issue #441, the Items menu flicker and
+cursor, and the overworld Mode 7 texture glitch seen while walking.
 
 ## ROM identity
 
@@ -87,8 +92,8 @@ cmake --build build --config Release -j
 
 `gen_roots.py` composes `recomp/symbols.toml` from the committed
 `recomp/candidate-roots-*.toml` lists: 2,360 functions, which regen expands to
-26,300 roots (12,789 ahead-of-time, 17,747 interpreted) and about 210 MB of
-generated C. Expect the build to take 10–15 minutes.
+26,300 roots (12,897 ahead-of-time, 18,355 interpreted), 375 generated files
+and about 1.1 GB of generated C. Expect the build to take 10–15 minutes.
 
 `apply_labels.py` is optional and changes identifiers only: `emit`, `entry_mx`
 and every tier decision stay as `gen_roots.py` wrote them. It merges the block
@@ -100,7 +105,7 @@ redistributing its contents, so you generate the file from your own copy.
 Checked by regenerating the same ROM with and without the names: 349 of 367
 generated files are byte-identical, the other 18 differ only by those names and
 the alphabetical order of each translation unit's forward declarations; the
-analysis is unchanged at 26,300 roots and 12,789 AOT variants.
+analysis is unchanged at 26,300 roots and 12,897 AOT variants.
 
 A verified from-scratch run of exactly these steps produced WRAM and
 framebuffers byte-identical to the reference build at frames 5200 and 9000.
@@ -118,20 +123,25 @@ both from ever being committed.
 
 `snesrecomp` is pinned to a fork
 ([tamcdonald42/snesrecomp](https://github.com/tamcdonald42/snesrecomp), branch
-`ff6-pin`) that carries two fixes this port cannot run without. They are real
-commits, not patches, so `git submodule update --init --recursive` is all you
-need — but be aware that skipping the submodule update leaves an empty
-framework tree, and the build will fail confusingly rather than tell you why.
+`ff6-upstream-20261224`), based on upstream main `953078cc`, carrying five
+commits this port cannot run without. They are real commits, not patches, so
+`git submodule update --init --recursive` is all you need — but be aware that
+skipping the submodule update leaves an empty framework tree, and the build
+will fail confusingly rather than tell you why.
 
 - **Mosaic run length.** A stale `mosaicModulo` table let a 4bpp background read
   one run past its entry, corrupting mosaic'd layers.
-- **NMI-pending latch.** A `$4210` read taken while the NMI is being serviced no
-  longer consumes the pending latch, and the field wrap no longer clears it.
-  Without this the game's `lda hRDNMI / bpl` poll starved — the handler's own
+- **NMI-pending latch (two commits).** A `$4210` read taken while the NMI is
+  being serviced no longer consumes the pending latch, the field wrap no longer
+  clears it, and a frame-driven host arms the latch before dispatch. Without
+  this the game's `lda hRDNMI / bpl` poll starved — the handler's own
   acknowledgement read always won the race — and the intro ended in a permanent
   blank screen at frame 5080.
+- **Bezel presenter layer (two commits).** Draws bezel art at window resolution
+  via a window-space layer in the GL presenter, instead of at frame resolution.
 
-Both are worth upstreaming; they are general fixes, not FF6-specific ones.
+The fixes are general, not FF6-specific; the mosaic guard and the two NMI latch
+commits are still candidates for upstream submission.
 
 ## Run
 
@@ -248,6 +258,47 @@ current choice — a preference, not a game event.
 **Verified** on the Narshe battle route (same battery save, 7,749 frames,
 12 dumps): with the switch off the run never enters battle; with it on the
 run is byte-for-byte the vanilla control. Both 0 abandons, 0 crashes.
+
+### Fast-forward, rewind and save states
+
+Already in the framework host; the defaults are in `config.ini` beside the exe.
+
+- **Turbo** — hold <kbd>Tab</kbd>: 5.8x speed, and the game state at frame 3,000
+  is byte-identical to the unpaced run.
+- **Rewind** — <kbd>F8</kbd>, with a 200-snapshot / 3-frame-interval ring
+  (10 s of history; armed in `src/main.c`, the `[Rewind]` block in `config.ini`
+  tunes `Enabled` / `Depth` / `Interval`). The ring costs nothing measurable at
+  60 fps.
+- **Save states** — <kbd>F7</kbd> opens the slot panel; <kbd>F1</kbd>–<kbd>F4</kbd>
+  load and <kbd>Shift+F1</kbd>–<kbd>Shift+F4</kbd> save.
+- **Screenshot** — <kbd>Print Screen</kbd> (configurable under `[KeyMap]`).
+
+### Bezels
+
+With <kbd>F10</kbd> (widescreen) on, the 64x224 margins beside the picture can be
+filled instead of left black. Keys live in `qol.ini`:
+
+```ini
+Bezel           = none      ; none | slate | dim | ink | custom
+BezelImage      = bezels/panel.png    ; custom: shared image, mirrored per BezelMirror
+BezelImageLeft  = bezels/left.png     ; per-side art, never mirrored
+BezelImageRight = bezels/right.png
+BezelOpacity    = 100       ; 0..100
+BezelMirror     = 1
+```
+
+Panels are painted in the presenter's last pass from the pristine composed
+frame, only over empty margin space, so the 256-column picture stays
+pixel-identical. `docs/BEZEL_ART.md` has the geometry and authoring sizes.
+
+### CRT shaders
+
+Twelve curated RetroArch `.glslp` presets ship under `assets/shaders` (three
+tiers: Tier 1 Potato, Tier 2 Balanced, Tier 3 Heavy); pick one in the launcher
+(or set `Shader` under `[Graphics]` in `config.ini`). Empty by default — no
+shader runs until one is picked. The tiers order per-pixel work, not frame
+rate: on a fast GPU only the heaviest preset (Royale) moves the number.
+`docs/SHADERS.md` has the measurements.
 
 ## Layout
 

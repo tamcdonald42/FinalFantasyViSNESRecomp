@@ -33,3 +33,10 @@ recomp/labels-*.toml
 tools/cosim/build/
 build-cosim/
 tools/cosim/build/
+
+# Local leftovers that are one machine's state, not the project's
+/config.local.ini
+/last_run_report.json
+recomp/bankc2.cfg
+recomp/bankee.cfg
+/src/gen-aotresume/

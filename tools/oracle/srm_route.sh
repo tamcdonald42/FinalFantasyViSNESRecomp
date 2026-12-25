@@ -55,7 +55,7 @@ for b in build-c0 build-c1; do
   out="$DIR/$b"; rm -rf "$out" 2>/dev/null; mkdir -p "$out"
   SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SNESRECOMP_DUMP_DIR="$out" \
     "$b/Release/FinalFantasyViSNESRecomp.exe" --no-launcher \
-    --rom "${SNESRECOMP_ROM:-D:/roms/snes/ff3u11.sfc}" --script "$SCRIPT" \
+    --rom "${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}" --script "$SCRIPT" \
     > "$DIR/$b.log" 2>&1
   echo "$b rc=$? $(grep -o 'exit: script quit after [0-9]* frames' "$DIR/$b.log" | tail -1)"
   grep -E 'SEH CRASH|last recomp func' "$DIR/$b.log" | head -2

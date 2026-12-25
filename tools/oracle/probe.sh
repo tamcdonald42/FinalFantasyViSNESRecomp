@@ -4,11 +4,11 @@ SCRIPT=$1
 TAG=$2
 BUILD=${3:-build-c1}
 W="${SCRATCH:-/tmp}/ff6-oracle"/probe_$TAG
-cd /h/FinalFantasyViSNESRecomp || exit 9
+cd "$(dirname "$0")/../.." || exit 9
 if [ ! -f "C:/Temp/c1/$SCRIPT.txt" ]; then echo "MISSING script C:/Temp/c1/$SCRIPT.txt"; exit 2; fi
 rm -rf $W; mkdir -p $W
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SNESRECOMP_DUMP_DIR="C:/Temp/c1/probe_$TAG" \
-  $BUILD/Release/FinalFantasyViSNESRecomp.exe --no-launcher --rom D:/roms/snes/ff3u11.sfc \
+  $BUILD/Release/FinalFantasyViSNESRecomp.exe --no-launcher --rom ${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path} \
   --script "C:/Temp/c1/$SCRIPT.txt" > ${SCRATCH:-/tmp}/ff6-oracle/probe_$TAG.log 2>&1
 RC=$?
 echo "exit=$RC  script=$SCRIPT  build=$BUILD"

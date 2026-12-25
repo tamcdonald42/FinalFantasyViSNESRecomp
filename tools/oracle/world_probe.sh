@@ -5,11 +5,11 @@
 # is clear while airborne, EE:03B4).
 # usage: bash tools/oracle/world_probe.sh   (SRM=, WORK=, ROM= override)
 set -u
-REPO=/h/FinalFantasyViSNESRecomp
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 EXE=$REPO/build-c1/Release/FinalFantasyViSNESRecomp.exe
-ROM=${ROM:-D:/roms/snes/ff3u11.sfc}
-SRM=${SRM:-/c/Temp/c1/ff6_world.srm}
-WORK=${WORK:-/c/Temp/worldprobe}
+ROM=${ROM:-${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}}
+SRM=${SRM:-/tmp/c1/ff6_world.srm}
+WORK=${WORK:-/tmp/worldprobe}
 WIN="C:${WORK#/c}"
 mkdir -p "$WORK"
 {

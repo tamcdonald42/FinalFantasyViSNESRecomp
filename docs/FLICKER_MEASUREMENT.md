@@ -54,7 +54,7 @@ Items, Equip-style screens and the phantom cursor are **three different defects*
 ## Repeating the capture
 
 `FF6-diag.bat` on either machine, sit on the screen, press Ctrl+S once per burst
-(60 frames each, ~8 MB per frame at 1080p). Frames land in `C:\FF6Recomp\gldump\`
+(60 frames each, ~8 MB per frame at 1080p). Frames land in `<play-dir>\gldump\`
 as `gl_NNNNN.bmp`; bursts are the contiguous runs of 60 consecutive numbers.
 The `SNESRECOMP_GLDUMP_*` variables are read once at start-up and the hook is
 inert when `SNESRECOMP_GLDUMP_DIR` is unset, so the normal build pays nothing.

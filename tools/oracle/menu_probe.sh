@@ -15,9 +15,9 @@ set -u
 MODE=${1:-menu}
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 EXE=$REPO/build-c1/Release/FinalFantasyViSNESRecomp.exe
-ROM=${ROM:-D:/roms/snes/ff3u11.sfc}
-SRM=${SRM:-/c/Temp/c1/ff6_narshe.srm}
-WORK=${WORK:-/c/Temp/menuprobe}
+ROM=${ROM:-${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}}
+SRM=${SRM:-/tmp/c1/ff6_narshe.srm}
+WORK=${WORK:-/tmp/menuprobe}
 WIN=${WORK#/c}; WIN="C:$WIN"
 
 [ -x "$EXE" ]   || { echo "missing exe: $EXE"; exit 3; }

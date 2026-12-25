@@ -43,7 +43,7 @@ mkdir -p "$OUT"; rm -f "$OUT"/*.fb.bmp "$OUT"/*.wram.bin 2>/dev/null
 taskkill //F //IM FinalFantasyViSNESRecomp.exe >/dev/null 2>&1 || true
 LOG=${SNESRECOMP_M7_LOG:-C:/Temp/mode7_route.log}
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SNESRECOMP_DUMP_DIR="$OUT" \
-  "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:-D:/roms/snes/ff3u11.sfc}" --script "$ROUTE" > "$LOG" 2>&1
+  "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}" --script "$ROUTE" > "$LOG" 2>&1
 rc=$?
 echo "route rc=$rc $(grep -o 'after [0-9]* frames' "$LOG" | tail -1)"
 echo "abandons=$(grep -c unresolved-abandon "$LOG")  crashes=$(grep -c 'SEH CRASH' "$LOG")"

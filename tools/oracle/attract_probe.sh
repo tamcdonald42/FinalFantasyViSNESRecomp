@@ -24,7 +24,7 @@ ROUTE=C:/Temp/attract_route.txt
 {
   echo "wait $FRAMES"
   echo "quit"
-} > /c/Temp/attract_route.txt 2>/dev/null || printf 'wait %s\nquit\n' "$FRAMES" > "$ROUTE"
+} > /tmp/attract_route.txt 2>/dev/null || printf 'wait %s\nquit\n' "$FRAMES" > "$ROUTE"
 
 mkdir -p "$OUT/frames"
 rm -f "$OUT/frames"/*.bmp 2>/dev/null
@@ -34,7 +34,7 @@ SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
 SNESRECOMP_FRAME_BMP_DIR="$OUT/frames" \
 SNESRECOMP_FRAME_BMP_START=120 SNESRECOMP_FRAME_BMP_END="$FRAMES" \
 SNESRECOMP_FRAME_BMP_STEP=120 \
-  "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:-D:/roms/snes/ff3u11.sfc}" \
+  "$EXE" --no-launcher --rom "${SNESRECOMP_ROM:?set SNESRECOMP_ROM to the ff3u11.sfc path}" \
          --script "$ROUTE" > "$OUT/run.log" 2>&1
 rc=$?
 echo "route rc=$rc  $(grep -o 'after [0-9]* frames' "$OUT/run.log" | tail -1)"

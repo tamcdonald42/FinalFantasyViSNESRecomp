@@ -19,8 +19,8 @@ import struct
 import sys
 from pathlib import Path
 
-OFF_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/c/Temp/ws/off/frames")
-ON_DIR = Path(sys.argv[2] if len(sys.argv) > 2 else "/mnt/c/Temp/ws/on/frames")
+OFF_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/ws/off/frames")
+ON_DIR = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/ws/on/frames")
 EXTRA = 64  # FF6_WS_EXTRA in src/qol_widescreen.c
 
 

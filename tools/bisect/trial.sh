@@ -3,8 +3,7 @@
 # fade window, and byte-compare against the pre-authority baseline capture.
 # $1 = path to a TOML fragment holding the [[func]] entries to promote.
 set -u
-cd /h/FinalFantasyViSNESRecomp || exit 9
-export PATH="/c/Tools/cmake/bin:/c/Users/Admin/bin:$PATH"
+cd "$(dirname "$0")/../.." || exit 9
 FRAG="$1"
 cp _authority/symbols_base.toml recomp/symbols.toml
 cat "$FRAG" >> recomp/symbols.toml
