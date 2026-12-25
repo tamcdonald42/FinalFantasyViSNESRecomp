@@ -36,8 +36,14 @@ def main():
                     help='comma-separated banks promoted in full')
     args = ap.parse_args()
 
-    seed = subprocess.run(['git', '-C', str(ROOT), 'show', 'HEAD:recomp/symbols.toml'],
-                          capture_output=True, text=True, check=True).stdout
+    # The seed vectors live in a committed file so generation also works
+    # without a git checkout (the release setup pack ships no .git).
+    seed_path = ROOT / 'recomp/symbols-seed.toml'
+    if seed_path.is_file():
+        seed = seed_path.read_text(encoding='utf-8')
+    else:
+        seed = subprocess.run(['git', '-C', str(ROOT), 'show', 'HEAD:recomp/symbols.toml'],
+                              capture_output=True, text=True, check=True).stdout
     n_seed = seed.count('[[func]]')
     assert n_seed == 3, f'seed symbols.toml expected 3 vectors, got {n_seed}'
 

@@ -1,0 +1,13 @@
+schema = 1
+identity_file = "rom_identity.txt"
+
+# Project-owned symbol import (snesrecomp/docs/GENERATION_RECIPES.md).
+# The prepare hook runs after ROM verification and before analysis - both in
+# tools/regen.sh and in the setup launcher's Generate & Rebuild, so a player's
+# first run composes the same 26,300-root tree as the reference build.
+# (Bank C3 names from recomp/labels-*.toml stay a manual, local step:
+#  python3 tools/apply_labels.py after this hook; the label extract is not
+#  redistributed, see README Credits.)
+[[prepare]]
+script = "tools/gen_roots.py"
+args = ["--done", "C0,C1,C2,C3,EE", "--bank", "none"]

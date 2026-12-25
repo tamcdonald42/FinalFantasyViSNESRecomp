@@ -75,15 +75,17 @@ revision fails immediately instead of producing subtly wrong output.
 ```sh
 git submodule update --init --recursive
 
-# Required: compose the analysis roots. Skipping this does not fail — regen
-# quietly emits a 4-root skeleton that boots to a blank screen instead.
-python3 tools/gen_roots.py --done C0,C1,C2,C3,EE --bank none
-#   (on Windows without python3 on PATH, use: python tools/gen_roots.py ...)
-
+# regen runs the project's symbol import itself: recomp/generate.toml wires
+#   tools/gen_roots.py --done C0,C1,C2,C3,EE --bank none
+# as a prepare hook, so tools/regen.sh and the release setup pack's
+# Generate & Rebuild both compose the same 26,300-root tree. Running the
+# script by hand first is harmless (it is idempotent).
+#
 # Optional: name bank $C3's functions instead of addressing them. Generate the
-# name file first from your own copy of the bank C3 compendium (see Credits):
+# name file first from your own copy of the bank C3 compendium (see Credits),
+# then rename the roots after the hook has run:
 #   python3 tools/import_labels.py --disasm <ff6_bank_c3.txt> --bank C3
-python3 tools/apply_labels.py
+#   python3 tools/apply_labels.py
 
 bash tools/regen.sh --rom "/path/to/Final Fantasy III (USA) (Rev 1).sfc"
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
