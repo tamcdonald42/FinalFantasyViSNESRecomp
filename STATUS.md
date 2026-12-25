@@ -1771,3 +1771,29 @@ sides (`left=RED right=BLUE`, no mirroring); one shared image still mirrors;
 left-only art mirrors into the empty right side; a deliberately missing
 `BezelImageRight` falls back to the mirrored left panel with the failure logged
 and no black gap. The 256-column picture area stays byte-identical in all four.
+
+
+## Step 37 — upstream sync, #441 answered, flicker re-measured (2026-12-25)
+
+- Framework moved to upstream `snesrecomp` main `953078cc` (branch
+  `ff6-upstream-20261224` @ `7558f0ff`); the fork carries only the mosaic
+  guard, the two `$4210` NMI latch commits and the Bezels window-layer commits.
+- Linux build: Debian 13 (trixie) / GCC 14 in Docker, `CMAKE_BUILD_TYPE=Release`,
+  engine path `hle`, build profile `quick` → `build-linux/FinalFantasyViSNESRecomp`.
+  Sits beside `src/gen` (26,300 roots → 12,897 AOT / 18,355 LLE, 375 files);
+  `src/gen-aotresume` holds the `--region-paced --instruction-blocks --aot-resume`
+  variant (`g_aot_resume_count = 324385`, 399 files).
+- #441 defect 1 (item menu dead-end): item menu X → Item → B → A on USE now
+  enters `ITEM_SELECT` — `$26` 17→08, bounds 01/0A, hand (8,92), unchanged
+  200 frames later.
+- #441 defect 2 (`--region-paced --instruction-blocks --aot-resume`): no BRK,
+  59.87–59.99 fps over a 1,200-frame route and a 5,805-frame cold boot; state
+  dumps at 300/600/1200: framebuffer byte-identical, WRAM 0/0/1 bytes;
+  14 of 14 sampled cold-boot frames identical to the standard build. Reply
+  posted to issue #441.
+- Flicker re-measured headless (see `docs/FLICKER_MEASUREMENT.md`): Equip screen
+  60 consecutive frames pixel-identical (was 97 of 1080 rows changing in 5-row
+  bands); Items screen static apart from a 7×6 px UI blink at the right edge.
+- Tom verified on a live Moonlight stream of the Linux build (Sunshine app
+  "FF6 Recomp (Linux)" on the pop-os host, copy at `/home/tom/ff6-linux/`):
+  menu bugs fixed, no flicker, item-screen cursor correct.
