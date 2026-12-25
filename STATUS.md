@@ -1866,3 +1866,12 @@ C3 1036 / EE 37 -> 2,360 funcs) -> `26300 roots -> 31252 exact variants`,
 CI dry run on 28e4158: linux-x64 + windows-x64 both green, artifacts refreshed
 (817.4 MB / 216.5 MB). Repo public visibility still 404 (GitHub support ticket
 pending); release not yet published.
+
+
+## Step 41 — v0.1.1 published with setup packs (2026-12-25)
+
+Repo public visibility returned on its own (~14:10 UTC). Release workflow run
+51832548562 (publish_release=true, e24748d) green: tagged v0.1.1, public
+release (not pre-release) with finalfantasyvi-0.1.1-linux-x64.zip (817.4 MB),
+finalfantasyvi-0.1.1-windows-x64.zip (216.5 MB) and SHA256SUMS. Contains the
+generate.toml prepare-hook fix from Step 40.
