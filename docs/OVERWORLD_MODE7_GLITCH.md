@@ -88,3 +88,22 @@ the other routes; frame 4017 shows the map standing still.
   and matrix write counts (`$211B–$2120` per frame, distinct values).
 - `tools/oracle/world_probe.sh` — load world save, dump, press X, dump (bank `$EE`
   interrupt owner; `$1503` = `EE` on the map).
+
+
+## Retest on current main, 2026-12-25 (Linux build, upstream main 953078cc)
+
+Standard Linux build (`build-linux`), world save `worldmap_laptop_20261221.srm`, load via
+the standard 12× save-load block -> frame 4017 standing on the world map (bgmode 7).
+Walk script: hold left 400, down 400, right 400, up 400, left 400, down 400.
+
+- **Composed frames** (`SNESRECOMP_FRAME_BMP_DIR`, 2449 consecutive frames 4124–6572):
+  every frame is clean world-map terrain; no vertical-stripe / uniform-column frames;
+  consecutive-frame mean abs diff 0–13 (median 5.0); no row-boundary outliers. Clean.
+- **Host GL run** (RTX 4060, 960x720, HD Mode 7 on: Mode7Scale 8, Supersample 1,
+  ~60 fps, 6591 frames) with `SNESRECOMP_PRESENT_LOG`: 6592 presents, walking section
+  luma 46.3–128.5, max frame-to-frame luma delta 0.57 — no luma spikes, no corrupted or
+  duplicated presents. (The present log reads the composed buffer, not the GPU
+  HD-Mode-7 image, so it does not witness the HD path itself; the previous no-HD test
+  showed the glitch even there, and that path is clean above.)
+- Practical confirmation still worth doing on a live streamed window (HD on):
+  world save installed in `/home/tom/ff6-linux/saves/save.srm` for the Moonlight app.
